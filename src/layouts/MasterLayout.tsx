@@ -35,7 +35,7 @@ export const MasterLayout = ({ children }: { children: ReactNode }) => {
     const restaurantSchema = {
         "@context": "https://schema.org",
         "@type": "Restaurant",
-        "name": "V-Fresh Restaurant Cambodia",
+        "name": "DPT Restaurant Cambodia",
         "image": "/assets/logo.png",
         "description": "Premium authentic food and fresh cuisines available online across Cambodia.",
         "address": {
@@ -57,7 +57,7 @@ export const MasterLayout = ({ children }: { children: ReactNode }) => {
             "opens": "08:00",
             "closes": "22:00"
         },
-        "menu": "https://vfresh-menu.com",
+        "menu": "https://dpt-menu.com",
         "servesCuisine": "Cambodian, Asian Fresh Food"
     };
 
@@ -90,7 +90,7 @@ export const MasterLayout = ({ children }: { children: ReactNode }) => {
             <footer className="w-full border-t border-[#E5D6AE]/40 bg-white py-6 text-center text-xs font-bold text-slate-400 tracking-wide">
                 <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <p className="text-slate-500">
-                        © {new Date().getFullYear()} <span className="text-[#7A2434] font-extrabold">V-Fresh</span>. រក្សាសិទ្ធិគ្រប់យ៉ាងដោយ លោកអ្នក។
+                        © {new Date().getFullYear()} <span className="text-[#7A2434] font-extrabold">DPT</span>. រក្សាសិទ្ធិគ្រប់យ៉ាងដោយ លោកអ្នក។
                     </p>
                     <p className="text-[10px] uppercase tracking-widest text-[#A8895A]">
                         Powered with precision & cultural pride.
