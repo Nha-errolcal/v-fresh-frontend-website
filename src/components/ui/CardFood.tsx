@@ -69,7 +69,7 @@ const CardFood = ({ food, isLoading }: CardFoodProps) => {
                         <div className="relative w-full aspect-[4/3] rounded-[18px] overflow-hidden bg-[#F3ECD8] flex-shrink-0 shadow-inner">
                             <img
                                 src={item.image || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='%23F3ECD8'/></svg>"}
-                                alt={`${item.foodName} - Authentic Cuisine V-Fresh`}
+                                alt={`${item.foodName} - Authentic Cuisine DPT`}
                                 loading="lazy"
                                 className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                             />
