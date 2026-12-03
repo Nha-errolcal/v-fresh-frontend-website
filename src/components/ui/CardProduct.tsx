@@ -9,9 +9,9 @@ export interface Category {
     description?: string;
 }
 
-export interface FoodItem {
+export interface ProductItem {
     id: number;
-    foodName: string;
+    productName: string;
     sku: string;
     price: string;
     description: string;
@@ -19,13 +19,13 @@ export interface FoodItem {
     category: Category;
 }
 
-interface CardFoodProps {
-    food: FoodItem[];
+interface CardProductProps {
+    product: ProductItem[];
     isLoading: boolean;
 }
 
-const CardFood = ({ food, isLoading }: CardFoodProps) => {
-    const { tr } = useTranslation("CardFood");
+const CardProduct = ({ product, isLoading }: CardProductProps) => {
+    const { tr } = useTranslation("CardProduct");
 
     if (isLoading) {
         return (
@@ -47,7 +47,7 @@ const CardFood = ({ food, isLoading }: CardFoodProps) => {
         );
     }
 
-    if (!food || food.length === 0) {
+    if (!product || product.length === 0) {
         return (
             <div className="p-16 text-center bg-[#FBF6EC]/50 rounded-3xl border-2 border-dashed border-[#D9C796]/60 max-w-md mx-auto my-6">
                 <Utensils className="w-10 h-10 mx-auto text-[#C8A04D] mb-3 stroke-[1.5]" />
@@ -58,7 +58,7 @@ const CardFood = ({ food, isLoading }: CardFoodProps) => {
 
     return (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 px-2 sm:px-0">
-            {food.map((item) => (
+            {product.map((item) => (
                 <article
                     key={item.id}
                     className="group relative flex flex-col bg-[#FBF6EC] rounded-[24px] overflow-hidden border border-[#E5D6AE]/70 shadow-[0_4px_20px_-8px_rgba(122,36,52,0.06)] hover:shadow-[0_20px_35px_-12px_rgba(200,160,77,0.28)] hover:border-[#C8A04D] transition-all duration-300 transform hover:-translate-y-1.5"
@@ -69,7 +69,7 @@ const CardFood = ({ food, isLoading }: CardFoodProps) => {
                         <div className="relative w-full aspect-[4/3] rounded-[18px] overflow-hidden bg-[#F3ECD8] flex-shrink-0 shadow-inner">
                             <img
                                 src={item.image || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='%23F3ECD8'/></svg>"}
-                                alt={`${item.foodName} - Authentic Cuisine DPT`}
+                                alt={`${item.productName} - Authentic Cuisine DPT`}
                                 loading="lazy"
                                 className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                             />
@@ -85,7 +85,7 @@ const CardFood = ({ food, isLoading }: CardFoodProps) => {
                         <div className="flex flex-col flex-1 pt-4 justify-between">
                             <div>
                                 <h3 className="font-extrabold text-base sm:text-lg text-[#2A2420] group-hover:text-[#7A2434] transition-colors duration-200 line-clamp-1 tracking-tight">
-                                    {item.foodName}
+                                    {item.productName}
                                 </h3>
                                 <p className="text-xs sm:text-sm text-[#8A7955] font-medium line-clamp-2 mt-1.5 leading-relaxed min-h-[40px]">
                                     {item.description || tr("noDescription")}
@@ -115,4 +115,4 @@ const CardFood = ({ food, isLoading }: CardFoodProps) => {
     );
 };
 
-export default CardFood;
+export default CardProduct;

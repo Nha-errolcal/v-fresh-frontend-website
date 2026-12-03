@@ -13,9 +13,9 @@ export interface Category {
     updatedAt: string;
 }
 
-export interface FoodItem {
+export interface ProductItem {
     id: number;
-    foodName: string;
+    productName: string;
     sku: string;
     price: string;
     description: string;
@@ -28,31 +28,31 @@ export interface FoodItem {
     createdBy: number;
 }
 
-interface FoodState {
-    list: FoodItem[];
-    categoryFood: Category[]; // Stores unique categories for filter tabs
+interface ProductState {
+    list: ProductItem[];
+    categoryProduct: Category[]; // Stores unique categories for filter tabs
     isLoading: boolean;
     error: string | null;
     listItemCategoryProduct: () => Promise<void>;
 }
 
-export const useFetchFood = create<FoodState>((set) => ({
+export const useFetchProduct = create<ProductState>((set) => ({
     list: [],
-    categoryFood: [],
+    categoryProduct: [],
     isLoading: false,
     error: null,
 
     listItemCategoryProduct: async () => {
         set({ isLoading: true, error: null });
         try {
-            const res = await publicApi.GET("/food/get_to_website") as any;
+            const res = await publicApi.GET("/product/get_to_website") as any;
 
             if (res && res.data) {
-                const foodItems: FoodItem[] = res.data;
+                const productItems: ProductItem[] = res.data;
 
                 const uniqueCategoriesMap = new Map<number, Category>();
 
-                foodItems.forEach((item) => {
+                productItems.forEach((item) => {
                     if (item.category && item.category.id) {
                         uniqueCategoriesMap.set(item.category.id, item.category);
                     }
@@ -61,8 +61,8 @@ export const useFetchFood = create<FoodState>((set) => ({
                 const uniqueCategories = Array.from(uniqueCategoriesMap.values());
 
                 set({
-                    list: foodItems,
-                    categoryFood: uniqueCategories,
+                    list: productItems,
+                    categoryProduct: uniqueCategories,
                     isLoading: false
                 });
             } else {

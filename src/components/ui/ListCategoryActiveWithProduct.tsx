@@ -1,20 +1,20 @@
 'use client';
 
 import { useEffect, useRef } from "react";
-import { useFetchFood } from "@/stores/useFetchFood";
-import CardFood from "./CardFood";
+import { useFetchProduct } from "@/stores/useFetchProduct";
+import CardProduct from "./CardProduct";
 
-const ListCategoryActiveWithFood = () => {
-    const list = useFetchFood((state) => state.list);
-    const categoryFood = useFetchFood((state) => state.categoryFood);
-    const isLoading = useFetchFood((state) => state.isLoading);
+const ListCategoryActiveWithProduct = () => {
+    const list = useFetchProduct((state) => state.list);
+    const categoryProduct = useFetchProduct((state) => state.categoryProduct);
+    const isLoading = useFetchProduct((state) => state.isLoading);
 
     const isClickScrolling = useRef(false);
     const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-    const groupedFood = categoryFood.map((category) => ({
+    const groupedProduct = categoryProduct.map((category) => ({
         ...category,
-        items: list.filter((food) => food.category?.id === category.id)
+        items: list.filter((product) => product.category?.id === category.id)
     })).filter(group => group.items.length > 0);
 
     useEffect(() => {
@@ -34,7 +34,7 @@ const ListCategoryActiveWithFood = () => {
     }, []);
 
     useEffect(() => {
-        if (isLoading || groupedFood.length === 0) return;
+        if (isLoading || groupedProduct.length === 0) return;
 
         const observerOptions = {
             root: null,
@@ -58,7 +58,7 @@ const ListCategoryActiveWithFood = () => {
                 const categoryName = visibleEntry.target.getAttribute("data-category-name");
                 if (categoryName) {
                     const URLFriendlyName = encodeURIComponent(categoryName.replace(/\s+/g, "-"));
-                    const targetHash = `#menu-food=${URLFriendlyName}`;
+                    const targetHash = `#menu-product=${URLFriendlyName}`;
 
                     if (window.location.hash !== targetHash) {
                         window.history.replaceState(null, "", targetHash);
@@ -70,13 +70,13 @@ const ListCategoryActiveWithFood = () => {
 
         const observer = new IntersectionObserver(observerCallback, observerOptions);
 
-        groupedFood.forEach((group) => {
-            const element = document.getElementById(`menu-food-section-${group.id}`);
+        groupedProduct.forEach((group) => {
+            const element = document.getElementById(`menu-product-section-${group.id}`);
             if (element) observer.observe(element);
         });
 
         return () => observer.disconnect();
-    }, [isLoading, list, categoryFood, groupedFood]);
+    }, [isLoading, list, categoryProduct, groupedProduct]);
 
     if (isLoading) {
         return (
@@ -88,10 +88,10 @@ const ListCategoryActiveWithFood = () => {
 
     return (
         <div className="max-w-6xl mx-auto py-4 px-4 space-y-12 sm:space-y-16">
-            {groupedFood.map((group) => (
+            {groupedProduct.map((group) => (
                 <div
                     key={group.id}
-                    id={`menu-food-section-${group.id}`}
+                    id={`menu-product-section-${group.id}`}
                     data-category-name={group.name}
                     className="scroll-mt-[150px] flex flex-col"
                 >
@@ -113,11 +113,11 @@ const ListCategoryActiveWithFood = () => {
                     </div>
                     <div className="h-[2px] w-full bg-gradient-to-r from-[#C8A04D] via-[#E5D6AE] to-transparent mb-6" />
 
-                    <CardFood food={group.items} isLoading={false} />
+                    <CardProduct product={group.items} isLoading={false} />
                 </div>
             ))}
         </div>
     );
 };
 
-export default ListCategoryActiveWithFood;  
+export default ListCategoryActiveWithProduct;  

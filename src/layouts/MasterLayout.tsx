@@ -37,7 +37,7 @@ export const MasterLayout = ({ children }: { children: ReactNode }) => {
         "@type": "Restaurant",
         "name": "DPT Restaurant Cambodia",
         "image": "/assets/logo.png",
-        "description": "Premium authentic food and fresh cuisines available online across Cambodia.",
+        "description": "Premium authentic product and fresh cuisines available online across Cambodia.",
         "address": {
             "@type": "PostalAddress",
             "addressLocality": "Siem Reap",
@@ -58,7 +58,7 @@ export const MasterLayout = ({ children }: { children: ReactNode }) => {
             "closes": "22:00"
         },
         "menu": "https://dpt-menu.com",
-        "servesCuisine": "Cambodian, Asian Fresh Food"
+        "servesCuisine": "Cambodian, Asian Fresh Product"
     };
 
     return (

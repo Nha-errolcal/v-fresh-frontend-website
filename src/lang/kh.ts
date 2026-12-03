@@ -6,7 +6,7 @@ const kh = {
         telegram: "តេឡេក្រាម",
         changeLanguage: "ប្តូរភាសា"
     },
-    CardFood: {
+    CardProduct: {
         price: "តម្លៃ",
         addToOrder: "បន្ថែមទៅកុម្ម៉ង់",
         noDishes: "មិនទាន់មានមុខម្ហូបក្នុងប្រភេទនេះនៅឡើយទេ។",
