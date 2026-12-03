@@ -9,14 +9,14 @@ import "flag-icons/css/flag-icons.min.css";
 import CountryFlag from "../CountryFlag";
 import { useTranslation } from "@/hooks/useTranslation";
 import { FaFacebook, FaTelegram } from "react-icons/fa";
-import { useFetchFood } from "@/stores/useFetchFood";
+import { useFetchProduct } from "@/stores/useFetchProduct";
 
 const Navbar = () => {
     const { tr, locale, setLocale } = useTranslation("Navbar");
 
-    const categoryFood = useFetchFood((state) => state.categoryFood);
-    const isLoading = useFetchFood((state) => state.isLoading);
-    const listItemCategoryProduct = useFetchFood((state) => state.listItemCategoryProduct);
+    const categoryProduct = useFetchProduct((state) => state.categoryProduct);
+    const isLoading = useFetchProduct((state) => state.isLoading);
+    const listItemCategoryProduct = useFetchProduct((state) => state.listItemCategoryProduct);
     const [currentHash, setCurrentHash] = useState<string>("");
 
     useEffect(() => {
@@ -39,7 +39,7 @@ const Navbar = () => {
         window.history.pushState(null, "", targetHref);
         setCurrentHash(targetHref);
 
-        const targetElement = document.getElementById(`menu-food-section-${categoryId}`);
+        const targetElement = document.getElementById(`menu-product-section-${categoryId}`);
         if (targetElement) {
             const offsetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - 80;
             window.scrollTo({
@@ -88,9 +88,9 @@ const Navbar = () => {
             <nav className="w-full sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E5D6AE]/40 shadow-[0_4px_20px_-10px_rgba(122,36,52,0.08)]">
                 <div className="max-w-6xl mx-auto px-4">
                     <ul className="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar py-3.5">
-                        {!isLoading && categoryFood.map((cat) => {
+                        {!isLoading && categoryProduct.map((cat) => {
                             const URLFriendlyName = encodeURIComponent(cat.name);
-                            const targetHref = `#menu-food=${URLFriendlyName}`;
+                            const targetHref = `#menu-product=${URLFriendlyName}`;
                             const isActive = currentHash === targetHref;
 
                             return (

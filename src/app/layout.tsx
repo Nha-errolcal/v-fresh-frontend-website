@@ -22,7 +22,7 @@ export const metadata = {
     "DPT - ទស្សនាបញ្ជីមុខម្ហូបខ្មែរ និងអាហារស្រស់ៗ រសជាតិឆ្ងាញ់ពិសា គុណភាពខ្ពស់។ Discover premium authentic dishes and fresh culinary options online at DPT Cambodia.",
   keywords: [
     "DPT",
-    "Food Menu Cambodia",
+    "Product Menu Cambodia",
     "ម្ហូបខ្មែរ",
     "អាហារស្រស់ៗ",
   ],

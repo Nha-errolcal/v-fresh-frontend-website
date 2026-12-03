@@ -8,7 +8,7 @@ const en: typeof kh = {
         telegram: "Telegram",
         changeLanguage: "Change Language"
     },
-    CardFood: {
+    CardProduct: {
         price: "Price",
         addToOrder: "Add to Order",
         noDishes: "No dishes found in this category.",

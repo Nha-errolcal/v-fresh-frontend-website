@@ -89,6 +89,6 @@ export const privateApi = createClient(true);
 // // Public route — e.g. login, register, public job listings
 // const result = await publicApi.POST('/auth/login', { username, password });
 
-// // Private route — e.g. food CRUD
-// const foods = await privateApi.GET<food[]>('/food');
-// await privateApi.PATCH(`/food/${id}`, { name: 'Updated' });
+// // Private route — e.g. product CRUD
+// const products = await privateApi.GET<product[]>('/product');
+// await privateApi.PATCH(`/product/${id}`, { name: 'Updated' });
